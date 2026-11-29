@@ -1,5 +1,5 @@
 -- Consultas de la parte B · Prueba individual Sesión 03
--- Ejecutar sobre datos/electricidad.db (SQLite).
+-- Ejecutar sobre electricidad.db (SQLite).
 
 -- B1. Cinco días más calurosos y su demanda.
 SELECT
@@ -13,22 +13,23 @@ LIMIT 5;
 
 
 -- B2. Generación fotovoltaica anual y porcentaje sobre el total.
--- Se excluye la fila agregada "Generación total" del sumatorio de tecnologías
--- para evitar contar la producción dos veces.
-WITH resumen_anual AS (
-    SELECT
-        strftime('%Y', fecha) AS anio,
-        SUM(CASE WHEN tecnologia = 'Solar fotovoltaica' THEN gwh ELSE 0 END) AS solar_gwh,
-        SUM(CASE WHEN tecnologia <> 'Generación total' THEN gwh ELSE 0 END) AS total_gwh
-    FROM generacion
-    GROUP BY strftime('%Y', fecha)
-)
+-- La tabla contiene una fila por tecnología y día. Se suman todas las
+-- tecnologías para obtener la generación total, sin añadir una fila agregada.
 SELECT
-    anio,
-    ROUND(solar_gwh / 1000.0, 3) AS solar_twh,
-    ROUND(total_gwh / 1000.0, 3) AS generacion_total_twh,
-    ROUND(100.0 * solar_gwh / total_gwh, 2) AS porcentaje_solar
-FROM resumen_anual
+    strftime('%Y', fecha) AS anio,
+    COUNT(DISTINCT fecha) AS dias,
+    ROUND(
+        SUM(CASE WHEN tecnologia = 'Solar fotovoltaica' THEN gwh ELSE 0 END) / 1000.0,
+        3
+    ) AS solar_twh,
+    ROUND(SUM(gwh) / 1000.0, 3) AS generacion_total_twh,
+    ROUND(
+        100.0 * SUM(CASE WHEN tecnologia = 'Solar fotovoltaica' THEN gwh ELSE 0 END)
+        / SUM(gwh),
+        2
+    ) AS porcentaje_solar
+FROM generacion
+GROUP BY strftime('%Y', fecha)
 ORDER BY anio;
 
 
