@@ -1,0 +1,9 @@
+jupyter
+requests
+pandas
+numpy
+matplotlib
+scikit-learn
+openpyxl
+plotly
+streamlit>=1.50
