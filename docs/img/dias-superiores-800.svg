@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+<title id="title">Días con demanda superior a 800 GWh por año</title>
+<desc id="desc">2023: 16 días; 2024: 10; 2025: 25; 2026: 64 días. El año 2026 está incompleto.</desc>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="60" y="52" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">Días por encima de 800 GWh</text>
+<text x="60" y="82" font-family="Arial,sans-serif" font-size="15" fill="#555">El recuento de 2026 es parcial (datos hasta el 15 de noviembre)</text>
+<line x1="100" y1="390" x2="830" y2="390" stroke="#777" stroke-width="1.5"/>
+<g font-family="Arial,sans-serif" font-size="16" fill="#333" text-anchor="middle">
+<text x="190" y="425">2023</text><text x="365" y="425">2024</text><text x="540" y="425">2025</text><text x="715" y="425">2026*</text>
+</g>
+<g fill="#c8102e">
+<rect x="135" y="310" width="110" height="80" rx="5"/><rect x="310" y="340" width="110" height="50" rx="5"/><rect x="485" y="265" width="110" height="125" rx="5"/><rect x="660" y="70" width="110" height="320" rx="5"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#222" text-anchor="middle">
+<text x="190" y="298">16</text><text x="365" y="328">10</text><text x="540" y="253">25</text><text x="715" y="58">64</text>
+</g>
+<text x="60" y="470" font-family="Arial,sans-serif" font-size="13" fill="#666">*2026 no contiene un año completo.</text>
+</svg>
